@@ -12,6 +12,6 @@ on:
 
 jobs:
   tick:
-  runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - run: date -u +"schedule-test tick: %Y-%m-%d %H:%M:%S UTC"
