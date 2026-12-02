@@ -1,0 +1,17 @@
+name: schedule-test
+
+# Test workflow: measures how reliably GitHub's scheduler fires an hourly
+# cron on ubuntu-latest in this repo, compared with autoweather (hourly,
+# macOS-latest, same :13 minute). One trivial step; no site files touched.
+# Added Nov 15, 2026. If the test concludes, delete this file.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 * * * *'
+
+jobs:
+  tick:
+  runs-on: ubuntu-latest
+    steps:
+      - run: date -u +"schedule-test tick: %Y-%m-%d %H:%M:%S UTC"
