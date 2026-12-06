@@ -8,12 +8,12 @@ webappicon: /weather.png
 
 ## Champaign–Urbana Forecast
 
-<p class="updated_time"> Latest data: 05:01 AM CT, December 06</p>
+<p class="updated_time"> Latest data: 07:23 AM CT, December 06</p>
 
 <picture>
-  <source srcset="{{ site.baseurl }}/plots/weather_2026-12-06_1101.png"
+  <source srcset="{{ site.baseurl }}/plots/weather_2026-12-06_1323.png"
           media="(min-width: 750px)">
-  <img src="{{ site.baseurl }}/plots/weather_2026-12-06_1101_mobile.png" alt="" />
+  <img src="{{ site.baseurl }}/plots/weather_2026-12-06_1323_mobile.png" alt="" />
 </picture>
 
 Today's high is 62°, which is 5° **warmer** than yesterday. Tomorrow is expected to be 21° *colder* than today.
@@ -21,30 +21,31 @@ Today's high is 62°, which is 5° **warmer** than yesterday. Tomorrow is expect
 Currently:
 
 - 52°
-- Light Rain
-- 97% humidity
-- 9 mph wind
-- 84% cloud cover
+- Heavy Rain
+- 95% humidity
+- 13 mph wind
+- 88% cloud cover
 - 58 AQI 🟨
-- 0.47 inches of rain in the past 24 hours
-- 0.41 inches of rain expected in the next 48 hours
+- 0.31 inches of rain in the past 24 hours
+- 0.58 inches of rain expected in the next 48 hours
 
 <h3>Outlook</h3>
-<pre><code style="font-family: monospace; font-size: 0.75em;"><b>Sun:  0.49"                41 ---------- 62</b>
+<pre><code style="font-family: monospace; font-size: 0.75em;"><b>Sun:  1.39"               40 ----------- 62</b>
 Mon:  0.00"           32 ----- 41
 Tue:  0.00"            33 ------- 48
-Wed:  0.00"           32 ------- 46
-Thu:  0.01"            34 ------ 45
-Fri:  0.00"            34 ---------- 53
-<b>Sat:  0.05"                 43 ------- 57</b>
-<b>Sun:  0.34"              37 --------- 55</b>
-Mon:  1.03"         27 ----- 37
-Tue:  0.02"   15 ------- 29
-Wed:  0.00"   15 ----------- 37
-Thu:  0.00"   16 -------- 31
-Fri:  0.00"    18 -------- 34
-<b>Sat:  0.00"            34 - 36</b>
-<b>Sun:  0.01"             35 -- 39</b></code></pre>
+Wed:  0.00"           32 ------- 47
+Thu:  0.02"            34 ------ 46
+Fri:  0.00"            33 --------- 52
+<b>Sat:  0.06"                 44 ------- 57</b>
+<b>Sun:  0.42"            34 ---------- 55</b>
+Mon:  0.35"    18 -------- 34
+Tue:  0.00"   16 ------- 29
+Wed:  0.00"       24 --------- 41
+Thu:  0.00"        25 -------- 42
+Fri:  0.13"         28 ----- 37
+<b>Sat:  0.34"          31 ---------- 50</b>
+<b>Sun:  0.00"    19 ------ 31</b>
+Mon:  0.00"    17 ---- 26</code></pre>
 
 The current weather is posted regularly on Mastodon <a rel="me" href="https://mastodon.social/@ChampaignWeather">@ChampaignWeather@mastodon.social</a>
 
