@@ -8,7 +8,7 @@ webappicon: /weather.png
 
 ### Compare Weather Forecast Models for Champaign–Urbana
 
-<p class="updated_time"> Latest data: 01:13 AM CT, December 06</p>
+<p class="updated_time"> Latest data: 05:01 AM CT, December 06</p>
 
 ## Temperature
 
