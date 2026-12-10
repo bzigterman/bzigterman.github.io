@@ -3,7 +3,7 @@ name: autoecon
 on:
   workflow_dispatch:
   schedule:
-    - cron: '3 */2 * * *'
+    - cron: '41 3,9,15,21 * * *'
   push:
     paths:
       - 'economy.R'
