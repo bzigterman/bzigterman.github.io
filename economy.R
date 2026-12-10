@@ -394,8 +394,27 @@ gdp_growth_forecast_ny <- rio::import(
   which = "Forecasts By Quarter"
 ) |>
   janitor::row_to_names(row_number = 3) |>
-  janitor::clean_names() |>
-  select(!forecast_date)
+  janitor::clean_names()
+# The NY Fed sometimes ships a new quarter column before its header is
+# filled in (Dec 5, 2026: a headerless numeric column after 2026Q4, with a
+# value only in the latest forecast row). Keep only quarter-shaped columns
+# so the pivot below cannot turn a headerless column into an NA date, and
+# warn (not fail) so a dropped column shows in the run log instead of
+# going stale silently.
+ny_quarter_cols <- grep("^x[0-9]{4}q[1-4]$", names(gdp_growth_forecast_ny), value = TRUE)
+ny_dropped_cols <- setdiff(
+  names(gdp_growth_forecast_ny),
+  c("forecast_date", ny_quarter_cols)
+)
+if (length(ny_dropped_cols) > 0) {
+  warning(paste0(
+    "NY Fed nowcast: dropping non-quarter column(s) from 'Forecasts By Quarter': ",
+    paste(ny_dropped_cols, collapse = ", ")
+  ))
+}
+gdp_growth_forecast_ny <- gdp_growth_forecast_ny |>
+  select(!forecast_date) |>
+  select(all_of(ny_quarter_cols))
 gdp_growth_forecast_ny <-
   gdp_growth_forecast_ny[
     !(rowSums(is.na(
