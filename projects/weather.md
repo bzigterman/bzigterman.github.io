@@ -8,28 +8,28 @@ webappicon: /weather.png
 
 ## Champaign–Urbana Forecast
 
-<p class="updated_time"> Latest data: 12:49 AM CT, December 10</p>
+<p class="updated_time"> Latest data: 02:32 AM CT, December 10</p>
 
 <picture>
-  <source srcset="{{ site.baseurl }}/plots/weather_2026-12-10_0649.png"
+  <source srcset="{{ site.baseurl }}/plots/weather_2026-12-10_0832.png"
           media="(min-width: 750px)">
-  <img src="{{ site.baseurl }}/plots/weather_2026-12-10_0649_mobile.png" alt="" />
+  <img src="{{ site.baseurl }}/plots/weather_2026-12-10_0832_mobile.png" alt="" />
 </picture>
 
-Today's high is 45°, which is 4° *colder* than yesterday. Tomorrow is expected to be 0° *colder* than today.
+Today's high is 46°, which is 3° *colder* than yesterday. Tomorrow is expected to be 0° *colder* than today.
 
 Currently:
 
-- 34°
+- 33°
 - Clear
-- 86% humidity
+- 83% humidity
 - 6 mph wind
 - 0% cloud cover
-- 39 AQI 🟩
+- 40 AQI 🟩
 - 0.04 inches of rain expected in the next 48 hours
 
 <h3>Outlook</h3>
-<pre><code style="font-family: monospace; font-size: 0.75em;">Thu:  0.02"              31 ------- 45
+<pre><code style="font-family: monospace; font-size: 0.75em;">Thu:  0.03"              31 -------- 46
 Fri:  0.00"              31 ------- 45
 <b>Sat:  0.19"                  38 -------- 54</b>
 <b>Sun:  0.20"               32 ------- 47</b>
