@@ -3,7 +3,7 @@ name: autoweatherbot
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */4 * * *'
+    - cron: '53 5,11,17,23 * * *'
 
 jobs:
   run-autoweatherbot:
