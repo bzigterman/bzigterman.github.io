@@ -1038,6 +1038,22 @@ axis_constraints <- data.frame(
 )
 
 
+# Freezing line, only when 32°F falls within the forecast temperature range
+forecast_temp_range <- range(om_hourly$temperature, na.rm = TRUE)
+freezing_line <- if (
+  forecast_temp_range[1] <= 32 && forecast_temp_range[2] >= 32
+) {
+  tibble(
+    Metric = factor("Temp (°F)", levels = panel_order),
+    yintercept = 32
+  )
+} else {
+  tibble(
+    Metric = factor(character(), levels = panel_order),
+    yintercept = numeric()
+  )
+}
+
 # 1. Ensure om_daylight datetimes carry the Chicago timezone attribute cleanly
 sun_data <- om_daylight %>%
   mutate(
@@ -1115,6 +1131,16 @@ p <- ggplot(weather_colored, aes(x = datetime, y = Value)) +
 
   # Native Axis Constraint Layer
   geom_blank(data = axis_constraints, aes(y = Value)) +
+
+  # Freezing line in the temperature panel
+  geom_hline(
+    data = freezing_line,
+    aes(yintercept = yintercept),
+    color = "#527DC7",
+    linewidth = 0.6,
+    alpha = 0.8,
+    inherit.aes = FALSE
+  ) +
 
   # PANEL A: Temperature Line (Pulls color step from your dataset calculations)
   geom_point(
