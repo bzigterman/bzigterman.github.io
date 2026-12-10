@@ -3,7 +3,7 @@ name: autoweather
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13 * * * *'
+    - cron: '23 2,8,14,20 * * *'
   push:
     paths:
       - 'weather.R'
