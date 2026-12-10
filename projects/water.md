@@ -13,12 +13,12 @@ permalink: /projects/water
 <pre><code style="font-family: monospace; font-size: 0.75em;">     +------------+----------------+----------------+---------------+----------+
      |  **               **                                                    |
 1120 +  ***             *** **                                                 +
-     |    **** **       *  ****                                                |
+     |    **** **       * *****                                                |
      |       ****  *   **     ***                                              |
 1100 +          ***** **        **                  **                         +
      |           ** ***          * **     ** **  ***** **                      |
 1080 +               **          ******* *********** ****                      +
-     |                              ** ***     *        *        **            |
+     |                              ** ***    **        *        **            |
      |                                                  ****   ******* **      |
 1060 +                                                     *   *    ******     +
      |                                                     *****         *     |
@@ -30,7 +30,7 @@ Elevation:
 - 1,042 feet
 - 147 feet above the minimum level
 - 187 feet below the maximum level
-- down 18 feet from a year ago
+- down 19 feet from a year ago
 - down 35 feet from ten years ago
 
 ## [Lake Powell](https://en.wikipedia.org/wiki/Lake_Powell)
