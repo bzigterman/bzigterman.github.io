@@ -1100,11 +1100,10 @@ night_blocks_facetted <- panel_order %>%
 
 # Snow depth for the next 48 hours only. Open-Meteo returns snow_depth
 # in feet when precipitation_unit=inch, and om_hourly already converts
-# it to inches above. Depth is usually several inches while hourly
-# precipitation is a few tenths, so scale the line to the precip panel
-# and label its own breaks at the right instead of crushing the bars.
-# Both data frames stay empty when no snow depth is forecast, so no
-# line or labels are drawn then.
+# it to inches above. It shares the Precip (in) axis at its actual
+# depth: when it's snowing, depth matters more than the hourly rate,
+# so the panel simply expands to fit it. The data frame stays empty
+# when no snow depth is forecast, so no line is drawn then.
 chart_now <- now(tzone = "America/Chicago")
 snow_depth_48h <- if ("snow_depth" %in% names(om_hourly)) {
   om_hourly |>
@@ -1122,39 +1121,14 @@ snow_depth_line <- tibble(
   Metric = factor(character(), levels = panel_order),
   Value = numeric()
 )
-snow_depth_labels <- tibble(
-  datetime = om_hourly$datetime[0],
-  Metric = factor(character(), levels = panel_order),
-  Value = numeric(),
-  label = character()
-)
 
 if (any(snow_depth_48h$snow_depth > 0, na.rm = TRUE)) {
-  snow_depth_ceiling <- max(
-    1,
-    ceiling(max(snow_depth_48h$snow_depth, na.rm = TRUE))
-  )
   snow_depth_line <- snow_depth_48h |>
     transmute(
       datetime,
       Metric = factor("Precip (in)", levels = panel_order),
-      Value = snow_depth / snow_depth_ceiling * precip_ceiling
+      Value = snow_depth
     )
-
-  snow_depth_breaks <- pretty(c(0, snow_depth_ceiling), n = 3)
-  snow_depth_breaks <- snow_depth_breaks[
-    snow_depth_breaks > 0 & snow_depth_breaks <= snow_depth_ceiling
-  ]
-  snow_depth_labels <- tibble(
-    datetime = chart_max,
-    Metric = factor("Precip (in)", levels = panel_order),
-    Value = snow_depth_breaks / snow_depth_ceiling * precip_ceiling,
-    label = if_else(
-      snow_depth_breaks == max(snow_depth_breaks),
-      paste0("snow depth ", snow_depth_breaks, "″"),
-      paste0(snow_depth_breaks, "″")
-    )
-  )
 }
 
 # --- 3. Build the Facetted Grid ---
@@ -1236,15 +1210,6 @@ p <- ggplot(weather_colored, aes(x = datetime, y = Value)) +
     data = snow_depth_line,
     color = "#8AA5F1",
     linewidth = 1,
-    na.rm = TRUE
-  ) +
-  geom_text(
-    data = snow_depth_labels,
-    aes(label = label),
-    color = "#8AA5F1",
-    hjust = 1,
-    size = 2.5,
-    fontface = "bold",
     na.rm = TRUE
   ) +
 
