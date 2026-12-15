@@ -1132,6 +1132,51 @@ if (any(snow_depth_48h$snow_depth >= 0.25, na.rm = TRUE)) {
     )
 }
 
+# Direct labels for those two lines, each empty whenever its line is.
+# Both sit at positions already inside their panel's data range, so
+# the text never expands an axis. The 32° label goes inside the
+# right edge of the temperature panel, below the line when freezing
+# is in the upper half of the forecast range and above it otherwise,
+# so it stays clear of the panel edge. "Snow Depth" goes just past
+# the last forecast depth point, where the following days of the
+# precip panel leave it room even at mobile width.
+freezing_label <- tibble(
+  datetime = om_hourly$datetime[0],
+  Metric = factor(character(), levels = panel_order),
+  Value = numeric(),
+  label = character()
+)
+freezing_label_vjust <- -0.4
+
+if (nrow(freezing_line) > 0) {
+  freezing_label_vjust <- if (32 > mean(forecast_temp_range)) 1.4 else -0.4
+  freezing_label <- tibble(
+    datetime = chart_max - hours(3),
+    Metric = factor("Temp (°F)", levels = panel_order),
+    Value = 32,
+    label = "32°"
+  )
+}
+
+snow_depth_label <- tibble(
+  datetime = om_hourly$datetime[0],
+  Metric = factor(character(), levels = panel_order),
+  Value = numeric(),
+  label = character()
+)
+
+if (nrow(snow_depth_line) > 0) {
+  snow_depth_label <- snow_depth_line |>
+    filter(!is.na(Value)) |>
+    slice_tail(n = 1) |>
+    transmute(
+      datetime = datetime + hours(3),
+      Metric,
+      Value,
+      label = "Snow Depth"
+    )
+}
+
 # --- 3. Build the Facetted Grid ---
 p <- ggplot(weather_colored, aes(x = datetime, y = Value)) +
 
@@ -1211,6 +1256,28 @@ p <- ggplot(weather_colored, aes(x = datetime, y = Value)) +
     data = snow_depth_line,
     color = "#8AA5F1",
     linewidth = 1,
+    na.rm = TRUE
+  ) +
+
+  # Direct line labels, in each line's own blue
+  geom_text(
+    data = freezing_label,
+    aes(label = label),
+    color = "#527DC7",
+    size = 3,
+    fontface = "bold",
+    hjust = 1,
+    vjust = freezing_label_vjust,
+    na.rm = TRUE
+  ) +
+  geom_text(
+    data = snow_depth_label,
+    aes(label = label),
+    color = "#8AA5F1",
+    size = 3,
+    fontface = "bold",
+    hjust = 0,
+    vjust = 0.5,
     na.rm = TRUE
   ) +
 
