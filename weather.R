@@ -1103,7 +1103,8 @@ night_blocks_facetted <- panel_order %>%
 # it to inches above. It shares the Precip (in) axis at its actual
 # depth: when it's snowing, depth matters more than the hourly rate,
 # so the panel simply expands to fit it. The data frame stays empty
-# when no snow depth is forecast, so no line is drawn then.
+# unless some depth in the window reaches a quarter inch, so no line
+# is drawn when none is forecast or the data is only near zero.
 chart_now <- now(tzone = "America/Chicago")
 snow_depth_48h <- if ("snow_depth" %in% names(om_hourly)) {
   om_hourly |>
@@ -1122,7 +1123,7 @@ snow_depth_line <- tibble(
   Value = numeric()
 )
 
-if (any(snow_depth_48h$snow_depth > 0, na.rm = TRUE)) {
+if (any(snow_depth_48h$snow_depth >= 0.25, na.rm = TRUE)) {
   snow_depth_line <- snow_depth_48h |>
     transmute(
       datetime,
