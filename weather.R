@@ -1180,16 +1180,11 @@ if (nrow(snow_depth_line) > 0) {
 # --- 3. Build the Facetted Grid ---
 p <- ggplot(weather_colored, aes(x = datetime, y = Value)) +
 
-  # ☀️ BASE DAYTIME LAYER: Paints the entire canvas background your ivory color
-  annotate(
-    "rect",
-    xmin = as_datetime(-Inf),
-    xmax = as_datetime(Inf),
-    ymin = -Inf,
-    ymax = Inf,
-    fill = "#FFFFF5",
-    alpha = 0.5
-  ) +
+  # ☀️ The ivory daytime base is the panel background in the theme
+  # below, not a rect layer here: ggplot draws the panel background
+  # first, then the gridlines, then these layers, so the grid stays
+  # visible over the base while every data line, point, bar and label
+  # draws in front of the grid.
 
   # 🌙 NIGHT SHADING LAYER: Safely overlays night blocks on top of the ivory base
   geom_rect(
@@ -1307,13 +1302,13 @@ p <- ggplot(weather_colored, aes(x = datetime, y = Value)) +
     strip.placement = "outside",
     strip.text.y.left = element_text(angle = 90, color = "gray30"),
 
-    # 🚀 THE GRIDLINE FIX BLOCKS:
-    panel.background = element_blank(),
+    # Ivory daytime base. #FFFFFA is the old #FFFFF5 rect at alpha 0.5
+    # over the white plot background, so the color is unchanged. No
+    # panel.ontop: that put the gridlines in front of the data lines.
+    panel.background = element_rect(fill = "#FFFFFA", color = NA),
 
-    # 1. Pull the grid lines and axis borders to the absolute front of the layer stack
-    panel.ontop = TRUE,
-
-    # 2. Use a semi-translucent gray for major grids so they look crisp on top of shading
+    # Semi-translucent gray for major grids, drawn over the panel
+    # background and behind the night shading and all data layers
     panel.grid.major.x = element_line(
       color = alpha("#e5e7eb", 0.5),
       linewidth = 0.6
