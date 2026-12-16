@@ -159,7 +159,7 @@ fig <- highchart() |>
     max = 1000 * max(om_temp_hourly$time)
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_credits(
     enabled = TRUE,
@@ -251,7 +251,7 @@ fig <- highchart() |>
   hc_tooltip(enabled = FALSE) |>
   hc_yAxis(softMax = 2, visible = FALSE) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_credits(
     enabled = TRUE,
@@ -333,7 +333,7 @@ fig <- highchart() |>
   hc_tooltip(enabled = FALSE) |>
   hc_yAxis(softMax = .5, visible = FALSE) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_credits(
     enabled = TRUE,

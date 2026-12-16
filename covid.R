@@ -53,7 +53,7 @@ fig <- hchart(
   color = "#4e79a7",
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 1,
     #heights = c(1,1),
     endOnTick = FALSE,
@@ -86,7 +86,7 @@ fig <- hchart(
   hc_xAxis(title = list(text = NULL)) %>%
   hc_tooltip(shared = TRUE) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -138,7 +138,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
     endOnTick = FALSE,
@@ -171,7 +171,7 @@ fig <- hchart(
   hc_xAxis(title = list(text = NULL)) %>%
   hc_tooltip(shared = TRUE) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -238,7 +238,7 @@ fig <- hchart(
   color = "#B45F06",
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
     endOnTick = FALSE,
@@ -271,7 +271,7 @@ fig <- hchart(
   hc_xAxis(title = list(text = NULL)) %>%
   hc_tooltip(shared = TRUE) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,

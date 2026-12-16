@@ -706,7 +706,7 @@ fig <- highchart() |>
     hcaes(x = time * 1000, y = us_aqi),
     yAxis = 7
   ) |>
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 8,
     gridLineColor = "#D9D9D9",
     gridLineWidth = 2,
@@ -909,7 +909,7 @@ fig <- highchart() |>
     )
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_credits(
     enabled = TRUE,
@@ -1492,7 +1492,7 @@ fig <- highchart() |>
     text = paste("Source: NWS. Latest data:", time),
     href = "https://www.weather.gov/ilx/winter"
   ) |>
-  hc_add_theme(hc_theme_bloom())
+  hc_add_theme(hc_theme("bloom"))
 fig
 saveWidget(
   widget = fig,
@@ -1844,7 +1844,7 @@ fig1 <- hchart(
   ) %>%
   hc_legend(enabled = FALSE) #%>%
 # hc_add_theme(
-#   hc_theme_bloom()
+#   hc_theme("bloom")
 # )
 fig1
 saveWidget(
@@ -2370,7 +2370,7 @@ fig <- highchart() |>
     tooltip = list(valueSuffix = "°"),
     yAxis = 0
   ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(5, 1),
     endOnTick = FALSE,
@@ -2464,7 +2464,7 @@ fig <- highchart() |>
     href = "https://bzigterman.com/interactive/champaign_weather_year.html"
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   )
 fig
 saveWidget(

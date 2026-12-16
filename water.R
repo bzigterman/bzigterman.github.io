@@ -201,7 +201,7 @@ fig <- highchart() |>
     yAxis = 1,
     name = "Volume"
   ) |>
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
     title = list(text = NULL),
@@ -230,7 +230,7 @@ fig <- highchart() |>
   hc_xAxis(title = "", type = "datetime") %>%
   hc_tooltip(shared = TRUE, split = TRUE) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -292,7 +292,7 @@ fig <- highchart() |>
     yAxis = 1,
     name = "Volume"
   ) |>
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
     title = list(text = NULL),
@@ -321,7 +321,7 @@ fig <- highchart() |>
   hc_xAxis(title = "", type = "datetime") %>%
   hc_tooltip(shared = TRUE, split = TRUE) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,

@@ -719,7 +719,7 @@ fig <- hchart(
     )
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_legend(enabled = FALSE) |>
   hc_colorAxis(
@@ -849,7 +849,7 @@ standings_interactive <- function(target_division_id) {
     hc_title(text = division_title) %>% # 3. Updated title
     hc_yAxis(title = "", endOnTick = FALSE, startOnTick = FALSE) %>%
     hc_xAxis(title = "", max = 162) %>%
-    hc_add_theme(hc_theme_bloom())
+    hc_add_theme(hc_theme("bloom"))
 }
 
 # Now call it using your division ID
@@ -913,7 +913,7 @@ standings_interactive <- function(target_league_id) {
       startOnTick = FALSE
     ) %>%
     hc_xAxis(title = "", max = 162) %>%
-    hc_add_theme(hc_theme_bloom())
+    hc_add_theme(hc_theme("bloom"))
 }
 
 # Now call it using your division ID

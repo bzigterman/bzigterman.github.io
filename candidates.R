@@ -169,7 +169,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(
@@ -349,7 +349,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(
@@ -492,7 +492,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(
@@ -635,7 +635,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(
@@ -778,7 +778,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(
@@ -921,7 +921,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(
@@ -1064,7 +1064,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(
@@ -1206,7 +1206,7 @@ candidate_chart <- hchart(
     inverted = TRUE
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_colors(
     colors = c(

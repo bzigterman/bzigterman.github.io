@@ -166,7 +166,7 @@ fig <- highchart() |>
       week = "%B %e"
     )
   ) |>
-  hc_yAxis_multiples(
+  hc_yAxis(
     list(endOnTick = FALSE, startOnTick = FALSE, title = NULL, visible = TRUE),
     list(
       endOnTick = FALSE,
@@ -181,7 +181,7 @@ fig <- highchart() |>
     )
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_legend(enabled = FALSE) |>
   hc_credits(
@@ -380,7 +380,7 @@ fig <- highchart() |>
     )
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_legend(align = "right", layout = "vertical", verticalAlign = "middle") |>
   hc_rangeSelector(
@@ -544,7 +544,7 @@ fig <- highchart() |>
       )
     )
   ) |>
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     softMax = c(NA, .25),
     heights = c(4, 1),
@@ -561,7 +561,7 @@ fig <- highchart() |>
     )
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_legend(align = "right", layout = "vertical", verticalAlign = "middle") |>
   hc_rangeSelector(

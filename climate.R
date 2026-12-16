@@ -93,7 +93,7 @@ fig <- hchart(
     )
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) # |>
 # hc_rangeSelector(enabled = TRUE,
 #                  #inputEnabled = FALSE,

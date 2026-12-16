@@ -703,7 +703,7 @@ fig <- hchart(
     )
   ) |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) |>
   hc_legend(enabled = FALSE) |>
   hc_colorAxis(
@@ -795,7 +795,7 @@ fig1 <- hchart(
   hc_xAxis(title = "", max = 82) %>%
   hc_chart(backgroundColor = "white") |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   )
 
 fig1
@@ -829,7 +829,7 @@ fig2 <- hchart(
   hc_xAxis(title = "", max = 82) %>%
   hc_chart(backgroundColor = "white") |>
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   )
 
 fig2

@@ -47,7 +47,7 @@ fig <- hchart(
   yAxis = 0
 ) %>%
   # Define Axis 0 (Lines calculate scale here) and Axis 1 (Linked dummy axis for Scatter)
-  hc_yAxis_multiples(
+  hc_yAxis(
     list(
       title = list(text = "Gene Copies Per Liter (Moving Avg.)"),
       endOnTick = FALSE,
@@ -148,7 +148,7 @@ fig <- hchart(
   ) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_tooltip(shared = TRUE, valueDecimals = 0, table = TRUE, sort = TRUE) %>%
-  hc_add_theme(hc_theme_bloom()) %>%
+  hc_add_theme(hc_theme("bloom")) %>%
   hc_rangeSelector(
     enabled = TRUE,
     buttons = list(
