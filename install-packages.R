@@ -1,35 +1,49 @@
-options(install.packages.check.source = "no")
+# Only skip source installs on macOS/Windows; Ubuntu needs source fallback if a binary isn't cached
+if (Sys.info()[["sysname"]] != "Linux") {
+  options(install.packages.check.source = "no")
+}
 
-install.packages("tidyverse")
-install.packages("rio")
-install.packages("lubridate")
-install.packages("imputeTS")
-install.packages("httr")
-install.packages("httr2")
-install.packages("zoo")
-install.packages("gt")
-install.packages("RColorBrewer")
-install.packages("ggforce")
-install.packages("htmltools")
-install.packages("cowplot")
-install.packages("fredr")
-install.packages("rvest")
-install.packages("xml2")
-install.packages("rtoot")
-install.packages("janitor")
-install.packages("tidyRSS")
-install.packages("svglite")
-install.packages("htmlwidgets")
-install.packages("highcharter")
-install.packages("gtExtras")
-install.packages("jsonlite")
-install.packages("waldo")
-install.packages("baseballr")
-install.packages("magick")
-install.packages("txtplot")
-install.packages("hoopR")
+pkgs <- c(
+  "tidyverse",
+  "rio",
+  "lubridate",
+  "imputeTS",
+  "httr",
+  "httr2",
+  "zoo",
+  "gt",
+  "RColorBrewer",
+  "ggforce",
+  "htmltools",
+  "cowplot",
+  "fredr",
+  "rvest",
+  "xml2",
+  "rtoot",
+  "janitor",
+  "tidyRSS",
+  "svglite",
+  "htmlwidgets",
+  "highcharter",
+  "gtExtras",
+  "jsonlite",
+  "waldo",
+  "baseballr",
+  "magick",
+  "txtplot",
+  "hoopR",
+  "remotes"
+)
 
-install.packages("remotes")
+# Install all CRAN packages in a single vectorized call (much faster & resolves shared dependencies once)
+install.packages(pkgs)
+
 remotes::install_github("rstudio/webshot2")
 
-update.packages(ask = FALSE, checkBuilt = TRUE)
+# Restrict updates to the writable user library (.libPaths()[1]) so Ubuntu ignores /opt/R/
+update.packages(
+  lib.loc = .libPaths()[1],
+  instlib = .libPaths()[1],
+  ask = FALSE,
+  checkBuilt = TRUE
+)
