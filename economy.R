@@ -382,11 +382,11 @@ gdp_growth <- fredr(series_id = "A191RL1Q225SBEA") %>%
   select(date, change)
 
 gdp_growth_forecast_atl <- fredr(series_id = "GDPNOW") %>%
-  mutate(change = value) %>%
-  select(date, change)
+  mutate(change = value, forecaster = "Atlanta Fed") %>%
+  select(date, change, forecaster)
 gdp_growth_forecast_stl <- fredr(series_id = "STLENI") %>%
-  mutate(change = value) %>%
-  select(date, change)
+  mutate(change = value, forecaster = "St. Louis Fed") %>%
+  select(date, change, forecaster)
 nyfed_url <- "https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/NowCast/Downloads/New-York-Fed-Staff-Nowcast_download_data.xlsx"
 gdp_growth_forecast_ny <- rio::import(
   nyfed_url,
@@ -428,28 +428,93 @@ gdp_growth_forecast_ny <- gdp_growth_forecast_ny |>
   pivot_longer(cols = everything(), values_transform = as.character) |> # tolerate mixed column types from the NY Fed sheet
   mutate(date = str_replace(name, "x", "")) |>
   mutate(date = yq(date)) |>
-  mutate(change = as.numeric(value)) |>
-  select(date, change)
+  mutate(change = as.numeric(value), forecaster = "NY Fed") |>
+  select(date, change, forecaster)
 
+# Philadelphia Fed Survey of Professional Forecasters, median real GDP
+# growth (quarterly, seasonally adjusted annual rate, like the BEA series
+# above). The download URL carries a hash that changes, so resolve the
+# current MedianGrowth link from the median-forecasts page instead of
+# hard-coding it. Like the IGPA and NY Fed fetches, a failure here warns
+# in the run log and falls back to the remaining forecasters rather than
+# breaking the whole run or going stale silently.
+fetch_spf_gdp <- function() {
+  page <- "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/median-forecasts"
+  hrefs <- read_html(page) |>
+    html_elements("a") |>
+    html_attr("href")
+  hrefs <- hrefs[!is.na(hrefs) & grepl("medianGrowth\\.xlsx", hrefs, ignore.case = TRUE)]
+  if (length(hrefs) == 0) {
+    stop("no MedianGrowth.xlsx link on the median-forecasts page")
+  }
+  hrefs <- unique(hrefs)[1]
+  spf <- rio::import(
+    xml2::url_absolute(hrefs, page),
+    format = "xlsx",
+    which = "RGDP"
+  )
+  needed <- c("YEAR", "QUARTER", paste0("drgdp", 2:6))
+  if (!all(needed %in% names(spf))) {
+    stop("RGDP sheet is missing column(s): ",
+         paste(setdiff(needed, names(spf)), collapse = ", "))
+  }
+  spf <- spf |>
+    select(all_of(needed)) |>
+    mutate(across(everything(), ~ suppressWarnings(as.numeric(.x)))) |>
+    filter(!is.na(YEAR), QUARTER %in% 1:4, !is.na(drgdp2)) |>
+    arrange(YEAR, QUARTER) |>
+    tail(1)
+  if (nrow(spf) != 1) {
+    stop("no usable SPF survey row")
+  }
+  # drgdp2 is the survey quarter itself; drgdp3-drgdp6 are the next four.
+  survey_date <- yq(paste0(spf$YEAR, "Q", spf$QUARTER))
+  values <- unlist(spf[paste0("drgdp", 2:6)], use.names = FALSE)
+  if (is.na(survey_date) || any(is.na(values)) ||
+      any(values < -50 | values > 50)) {
+    stop("implausible SPF values for survey quarter ", spf$YEAR, "Q", spf$QUARTER)
+  }
+  if (survey_date < floor_date(today(), "quarter") %m-% months(3)) {
+    warning("Philadelphia Fed SPF: latest survey is ", spf$YEAR, "Q",
+            spf$QUARTER, ", older than expected; using it anyway")
+  }
+  tibble(
+    date = survey_date %m+% months(3 * 0:4),
+    change = values,
+    forecaster = "Philadelphia Fed SPF"
+  )
+}
+gdp_growth_forecast_spf <- tryCatch(
+  fetch_spf_gdp(),
+  error = function(e) {
+    warning("Philadelphia Fed SPF fetch/parse failed, ",
+            "GDP forecast band uses the remaining forecasters: ",
+            conditionMessage(e))
+    tibble(date = as.Date(character()), change = numeric(),
+           forecaster = character())
+  }
+)
 
-gdp_growth_forecasts <- full_join(
+# One row per forecaster per quarter: the band is the min/max across all
+# of them, and each row also becomes a dot inside the band.
+gdp_forecast_points <- bind_rows(
   gdp_growth_forecast_atl,
-  gdp_growth_forecast_stl
+  gdp_growth_forecast_stl,
+  gdp_growth_forecast_ny,
+  gdp_growth_forecast_spf
 ) |>
-  full_join(gdp_growth_forecast_ny) |>
+  drop_na(date, change)
+
+gdp_growth_forecasts <- gdp_forecast_points |>
   group_by(date) |>
-  drop_na() |>
-  mutate(min = min(change)) |>
-  mutate(max = max(change)) |>
-  ungroup() |>
-  select(date, min, max) |>
-  distinct()
+  summarise(min = min(change), max = max(change), .groups = "drop")
 
 gdp_growth_data <- full_join(gdp_growth_forecasts, gdp_growth, join_by(date)) |>
   mutate(min = if_else(is.na(change), min, NA)) |>
   mutate(max = if_else(is.na(change), max, NA)) |>
-  mutate(min = round(min, digits = 1)) |>
-  mutate(max = round(max, digits = 1)) |>
+  # Round outward to one decimal so no forecaster dot falls outside the band.
+  mutate(min = floor((min + 1e-9) * 10) / 10) |>
+  mutate(max = ceiling((max - 1e-9) * 10) / 10) |>
   select(date, change, min, max)
 
 data <- full_join(gdp_data, gdp_growth_data) %>%
@@ -457,6 +522,14 @@ data <- full_join(gdp_data, gdp_growth_data) %>%
   mutate(short_date = paste0("Q", quarter(date))) %>%
   mutate(qlabel = paste0("Q", quarter(date), " ", year(date))) %>%
   mutate(actual_value = value * 1000000000)
+
+# Dots only where the forecast band is drawn (no BEA actual yet).
+gdp_forecast_points <- gdp_forecast_points |>
+  filter(date %in% data$date[!is.na(data$min)]) |>
+  mutate(
+    change = round(change, digits = 2),
+    qlabel = paste0("Q", quarter(date), " ", year(date))
+  )
 
 fig <- hchart(
   data,
@@ -531,7 +604,7 @@ fig <- hchart(
   hc_title(text = "Real GDP") %>%
   hc_credits(
     enabled = TRUE,
-    text = "Source: U.S. BEA, St. Louis Fed, Atlanta Fed, NY Fed",
+    text = "Source: U.S. BEA, St. Louis Fed, Atlanta Fed, NY Fed, Philadelphia Fed",
     href = "https://fred.stlouisfed.org/series/GDPC1"
   ) %>%
   hc_xAxis(title = list(text = NULL), type = "datetime") %>%
@@ -553,6 +626,34 @@ fig <- hchart(
     ),
     selected = 1
   )
+
+# A dot for each individual forecast, one scatter series per forecaster
+# so the legend and shared tooltip say whose prediction it is.
+gdp_forecaster_colors <- c(
+  "Atlanta Fed" = "#005f73",
+  "St. Louis Fed" = "#9b2226",
+  "NY Fed" = "#ee9b00",
+  "Philadelphia Fed SPF" = "#5e548e"
+)
+for (forecaster_name in names(gdp_forecaster_colors)) {
+  points <- gdp_forecast_points |> filter(forecaster == forecaster_name)
+  if (nrow(points) > 0) {
+    fig <- fig |>
+      hc_add_series(
+        data = points,
+        hcaes(x = date, y = change),
+        name = forecaster_name,
+        type = "scatter",
+        color = gdp_forecaster_colors[[forecaster_name]],
+        marker = list(symbol = "circle", radius = 4, lineWidth = 1,
+                      lineColor = "#ffffff"),
+        states = list(inactive = list(enabled = FALSE)),
+        tooltip = list(valueSuffix = "%"),
+        zIndex = 5,
+        yAxis = 1
+      )
+  }
+}
 
 fig
 saveWidget(
