@@ -60,7 +60,7 @@ fig <- hchart(
   hc_yAxis(title = "", min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -125,7 +125,7 @@ fig <- hchart(
     href = "https://fred.stlouisfed.org/series/UNRATE"
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -176,7 +176,7 @@ fig <- hchart(
     href = "https://fred.stlouisfed.org/series/UNRATE"
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -213,7 +213,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
     crosshair = c(TRUE, FALSE),
@@ -244,7 +244,7 @@ fig <- hchart(
     shared = TRUE
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -290,7 +290,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Income") %>%
   ) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -344,7 +344,7 @@ fig <- hchart(
   hc_xAxis(title = list(text = NULL)) %>%
   hc_tooltip(headerFormat = "<b>{point.qlabel}</b><br/>") %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -540,7 +540,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
     endOnTick = FALSE,
@@ -645,7 +645,7 @@ fig <- hchart(
     )
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -729,7 +729,7 @@ fig <- hchart(
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -779,7 +779,7 @@ fig <- hchart(
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -827,7 +827,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Index") %>%
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -913,7 +913,7 @@ fig <- hchart(
   hc_legend(floating = TRUE, layout = "vertical") %>%
   hc_tooltip(shared = TRUE, sort = TRUE) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -955,7 +955,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
   hc_yAxis(title = list(text = ""), min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -995,7 +995,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, min = 0) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1036,7 +1036,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
   hc_yAxis(title = list(text = ""), min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1081,7 +1081,7 @@ fig <- hchart(
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1128,7 +1128,7 @@ fig <- hchart(
     href = "https://fred.stlouisfed.org/series/ILCHAM9URN"
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1167,7 +1167,7 @@ fig <- hchart(
   color = "#cecece",
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     crosshair = c(TRUE, FALSE),
     heights = c(1, 1),
@@ -1206,7 +1206,7 @@ fig <- hchart(
     shared = TRUE
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1253,7 +1253,7 @@ fig <- hchart(
   hc_yAxis(title = "", endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1310,7 +1310,7 @@ fig <- hchart(
   ),
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 4,
     heights = c(1, 1, 1, 1),
     endOnTick = FALSE,
@@ -1361,7 +1361,7 @@ fig <- hchart(
   hc_xAxis(title = list(text = NULL)) %>%
   #hc_tooltip(shared = TRUE) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1409,7 +1409,7 @@ fig <- hchart(
     href = "https://fred.stlouisfed.org/series/ILUR"
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1447,7 +1447,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
-  hc_yAxis_multiples(create_axis(
+  hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
     crosshair = c(TRUE, FALSE),
@@ -1478,7 +1478,7 @@ fig <- hchart(
     shared = TRUE
   ) %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
@@ -1564,7 +1564,7 @@ if (code == 200) {
       ) %>%
       hc_xAxis(title = "") %>%
       hc_add_theme(
-        hc_theme_bloom()
+        hc_theme("bloom")
       ) %>%
       hc_rangeSelector(
         enabled = TRUE,
@@ -1614,7 +1614,7 @@ fig <- hchart(
   hc_yAxis(title = "", endOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
   hc_add_theme(
-    hc_theme_bloom()
+    hc_theme("bloom")
   ) %>%
   hc_rangeSelector(
     enabled = TRUE,
