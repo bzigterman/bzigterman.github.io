@@ -610,7 +610,39 @@ fig <- hchart(
   hc_xAxis(title = list(text = NULL), type = "datetime") %>%
   hc_tooltip(
     shared = TRUE,
-    headerFormat = "<b>{point.qlabel}</b><br/>"
+    headerFormat = "<b>{point.qlabel}</b><br/>",
+    # Highcharts shared tooltips only include ordered series, so the
+    # scatter forecast dots never appear in the default tooltip. Keep
+    # the default text (quarter, actuals, forecast band) and append a
+    # line for each forecaster with a dot in the hovered quarter.
+    formatter = htmlwidgets::JS(
+      "function(tooltip) {
+        function dotLine(series, y) {
+          return '<span style=\"color:' + series.color + '\">●</span> ' +
+            series.name + ': <b>' + Highcharts.numberFormat(y, 2) +
+            '%</b><br/>';
+        }
+        if (!this.points) {
+          if (this.series && this.series.type === 'scatter') {
+            return '<b>' + this.point.qlabel + '</b><br/>' +
+              dotLine(this.series, this.y);
+          }
+          return tooltip.defaultFormatter.call(this, tooltip);
+        }
+        var text = tooltip.defaultFormatter.call(this, tooltip);
+        var chart = this.points[0].series.chart;
+        var x = this.x;
+        chart.series.forEach(function(series) {
+          if (series.type !== 'scatter' || !series.visible) return;
+          series.data.forEach(function(point) {
+            if (point.x === x && point.y !== null) {
+              text += dotLine(series, point.y);
+            }
+          });
+        });
+        return text;
+      }"
+    )
   ) %>%
   hc_add_theme(
     hc_theme_bloom()
