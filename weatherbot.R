@@ -288,7 +288,7 @@ if (data_check) {
 
 # text ----
 now <- as_datetime(now())
-now_formatted <- strftime(x = now, tz = "America/Chicago", format = "%I:%M% %p")
+now_formatted <- strftime(x = now, tz = "America/Chicago", format = "%I:%M %p")
 
 text <- head(paste0(
   "Champaign weather at ",

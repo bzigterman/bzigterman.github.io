@@ -142,7 +142,7 @@ now_formatted <-
   strftime(
     x = standings_final$updated_time[1],
     tz = "America/Chicago",
-    format = "%I:%M% %p CT, %B %d"
+    format = "%I:%M %p CT, %B %d"
   )
 
 # 1. Cleaned Conference Lookup (Exactly 30 Teams) ----

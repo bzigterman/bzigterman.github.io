@@ -18,7 +18,7 @@ now <- as_datetime(now())
 now_formatted <- strftime(
   x = now,
   tz = "America/Chicago",
-  format = "%I:%M% %p CT, %B %d"
+  format = "%I:%M %p CT, %B %d"
 )
 
 now_html <- paste(

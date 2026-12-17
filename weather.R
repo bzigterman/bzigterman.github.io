@@ -20,7 +20,7 @@ now <- as_datetime(now())
 now_formatted <- strftime(
   x = now,
   tz = "America/Chicago",
-  format = "%I:%M% %p CT, %B %d"
+  format = "%I:%M %p CT, %B %d"
 )
 
 now_html <- paste(
@@ -1361,7 +1361,7 @@ stop_for_status(snow)
 content <- content(snow)
 list <- as_list(content)
 date <- ymd_hm(list$forecast$timestamp[[1]], tz = "UTC")
-time <- strftime(x = date, tz = "America/Chicago", format = "%I:%M% %p CT, %b %d")
+time <- strftime(x = date, tz = "America/Chicago", format = "%I:%M %p CT, %b %d")
 csv <- list$forecast$text[[1]]
 table <- read.csv(text = csv, header = FALSE) |>
   janitor::clean_names() |>
