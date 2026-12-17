@@ -19,7 +19,7 @@ champaign_lon <- -88.21
 now <- as_datetime(now())
 now_formatted <- strftime(
   x = now,
-  tz = "US/Central",
+  tz = "America/Chicago",
   format = "%I:%M% %p CT, %B %d"
 )
 
@@ -30,7 +30,7 @@ now_html <- paste(
   sep = ""
 )
 
-today <- strftime(x = now, tz = "US/Central", format = "%B %d")
+today <- strftime(x = now, tz = "America/Chicago", format = "%B %d")
 
 # get data ----
 
@@ -1361,7 +1361,7 @@ stop_for_status(snow)
 content <- content(snow)
 list <- as_list(content)
 date <- ymd_hm(list$forecast$timestamp[[1]], tz = "UTC")
-time <- strftime(x = date, tz = "US/Central", format = "%I:%M% %p CT, %b %d")
+time <- strftime(x = date, tz = "America/Chicago", format = "%I:%M% %p CT, %b %d")
 csv <- list$forecast$text[[1]]
 table <- read.csv(text = csv, header = FALSE) |>
   janitor::clean_names() |>
@@ -2230,7 +2230,7 @@ monthly_rain <- ncei %>%
   group_by(year, month, day) %>%
   summarise(daily_precip_total = sum(precip_one_hour, na.rm = TRUE)) %>%
   ungroup() %>%
-  mutate(date = ymd(paste0(year, "-", month, "-", day), tz = "US/Central")) %>%
+  mutate(date = ymd(paste0(year, "-", month, "-", day), tz = "America/Chicago")) %>%
   select(date, year, month, daily_precip_total) %>%
   group_by(year, month) %>%
   mutate(month_precip_sum = cumsum(daily_precip_total)) %>%

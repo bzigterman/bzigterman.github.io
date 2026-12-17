@@ -1068,7 +1068,7 @@ if (is_internal_redirect) {
     # columns never moved the timestamp even though the rendered bracket changed.
     bracket_snapshot <- paste(capture.output(dput(as.data.frame(bracket_table))), collapse = "\n")
     if (is.null(bracket_previous_snapshot) || !identical(bracket_snapshot, bracket_previous_snapshot)) {
-      bracket_last_updated <- format(now(tzone = "US/Central"), "%I:%M %p CT, %B %d")
+      bracket_last_updated <- format(now(tzone = "America/Chicago"), "%I:%M %p CT, %B %d")
       saveRDS(
         list(
           snapshot = bracket_snapshot,
@@ -1077,7 +1077,7 @@ if (is_internal_redirect) {
         bracket_state_path
       )
     } else if (is.null(bracket_last_updated)) {
-      bracket_last_updated <- format(now(tzone = "US/Central"), "%I:%M %p CT, %B %d")
+      bracket_last_updated <- format(now(tzone = "America/Chicago"), "%I:%M %p CT, %B %d")
       saveRDS(
         list(
           snapshot = bracket_snapshot,
@@ -1150,7 +1150,7 @@ if (is_internal_redirect) {
 now <- as_datetime(now())
 now_formatted <- strftime(
   x = now,
-  tz = "US/Central",
+  tz = "America/Chicago",
   format = "%I:%M %p CT, %B %d"
 )
 

@@ -141,7 +141,7 @@ message("New data detected and cached.")
 now_formatted <-
   strftime(
     x = standings_final$updated_time[1],
-    tz = "US/Central",
+    tz = "America/Chicago",
     format = "%I:%M% %p CT, %B %d"
   )
 

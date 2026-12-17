@@ -409,7 +409,7 @@ nba_standings <- full_join(western_standings, eastern_standings) %>%
 now <- as_datetime(now())
 now_formatted <- strftime(
   x = now,
-  tz = "US/Central",
+  tz = "America/Chicago",
   format = "%I:%M% %p CT, %B %d"
 )
 

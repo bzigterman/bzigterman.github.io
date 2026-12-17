@@ -17,7 +17,7 @@ champaign_lon <- -88.21
 now <- as_datetime(now())
 now_formatted <- strftime(
   x = now,
-  tz = "US/Central",
+  tz = "America/Chicago",
   format = "%I:%M% %p CT, %B %d"
 )
 
@@ -28,7 +28,7 @@ now_html <- paste(
   sep = ""
 )
 
-today <- strftime(x = now, tz = "US/Central", format = "%B %d")
+today <- strftime(x = now, tz = "America/Chicago", format = "%B %d")
 
 # temperature ----
 ## get data ----
