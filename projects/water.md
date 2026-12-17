@@ -16,7 +16,7 @@ permalink: /projects/water
      |    **** **       * *****                                                |
      |       ****  *   **     ***                                              |
 1100 +          ***** **        **                  **                         +
-     |           ** ***          * **     ** **  ***** **                      |
+     |           ** ***          * **     ** **  ***** *                       |
 1080 +               **          ******* *********** ****                      +
      |                              ** ***    **        *        **            |
      |                                                  ****   ******* **      |
@@ -40,15 +40,15 @@ Elevation:
 <noscript>
 <p>Lake Powell Elevation</p>
 <pre><code style="font-family: monospace; font-size: 0.75em;">     +------------+----------------+----------------+---------------+----------+
-     |                 ***                                                     |
-3650 +           *  *  * *                                                     +
+     |                 **                                                      |
+3650 +           *  *  ***                                                     +
      |       ** *** **** ***               ***                                 |
-     |       **** *** **   **        *  ** * **   **                           |
+     |       **** *** **   **        *  *  * **   **                           |
      |  **** * **     **    ***  ****** ****  **  *****                        |
 3600 +   *****               *** * ** *** **   ** * ***                        +
-     |      **                 ***              ***   **       ** ***          |
-     |                          **              **     **      **** **         |
-     |                                                  **     * **  **        |
+     |      *                  ***              ***   **       ** ***          |
+     |                          **              **     **      **** *          |
+     |                                                  **     * ** ***        |
 3550 +                                                   **    *      **  **   +
      |                                                    **** *       ****    |
      |                                                     * ***        ***    |
@@ -58,9 +58,9 @@ Elevation:
 Elevation:
 - 3,542 feet
 - 172 feet above the minimum level
-- 167 feet below the maximum level
+- 166 feet below the maximum level
 - unchanged feet from a year ago
-- down 62 feet from ten years ago
+- down 61 feet from ten years ago
 
 <p class="updated_time">Source: <a href="https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html#t0">U.S. Bureau of Reclamation</a>.</p> 
 
