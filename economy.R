@@ -647,6 +647,7 @@ fig <- hchart(
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_rangeSelector(
     enabled = TRUE,
     buttons = list(
@@ -660,7 +661,7 @@ fig <- hchart(
   )
 
 # A dot for each individual forecast, one scatter series per forecaster
-# so the legend and shared tooltip say whose prediction it is.
+# so the shared tooltip says whose prediction it is.
 gdp_forecaster_colors <- c(
   "Atlanta Fed" = "#005f73",
   "St. Louis Fed" = "#9b2226",
