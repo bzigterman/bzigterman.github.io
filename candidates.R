@@ -155,7 +155,12 @@ candidate_chart <- hchart(
     ),
     plotBands = list(
       list(
-        label = list(text = "Primaries", y = 14),
+        label = list(
+          text = "Primaries",
+          verticalAlign = "bottom",
+          y = -6,
+          allowOverlap = TRUE
+        ),
         color = hex_to_rgba("gray", 0.2),
         zIndex = 2,
         from = as.numeric(as_datetime("2024-01-15")) * 1000,
@@ -336,7 +341,12 @@ candidate_chart <- hchart(
     ),
     plotBands = list(
       list(
-        label = list(text = "Primaries", y = 14),
+        label = list(
+          text = "Primaries",
+          verticalAlign = "bottom",
+          y = -6,
+          allowOverlap = TRUE
+        ),
         color = hex_to_rgba("gray", 0.2),
         zIndex = 2,
         from = as.numeric(as_datetime("2024-01-15")) * 1000,
