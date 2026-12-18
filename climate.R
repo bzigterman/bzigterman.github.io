@@ -92,6 +92,7 @@ fig <- hchart(
       )
     )
   ) |>
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) # |>

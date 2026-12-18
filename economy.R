@@ -59,6 +59,7 @@ fig <- hchart(
   ) %>%
   hc_yAxis(title = "", min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -124,6 +125,7 @@ fig <- hchart(
     ),
     href = "https://fred.stlouisfed.org/series/UNRATE"
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -175,6 +177,7 @@ fig <- hchart(
     ),
     href = "https://fred.stlouisfed.org/series/UNRATE"
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -243,6 +246,7 @@ fig <- hchart(
   hc_tooltip(
     shared = TRUE
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -289,6 +293,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Income") %>%
     endOnTick = FALSE
   ) %>%
   hc_xAxis(title = list(text = NULL)) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -343,6 +348,7 @@ fig <- hchart(
   ) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   hc_tooltip(headerFormat = "<b>{point.qlabel}</b><br/>") %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -729,6 +735,7 @@ fig <- hchart(
   ) %>%
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -779,6 +786,7 @@ fig <- hchart(
   ) %>%
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -827,6 +835,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Index") %>%
   ) %>%
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -955,6 +964,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
   ) %>%
   hc_yAxis(title = list(text = ""), min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -995,6 +1005,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
   ) %>%
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, min = 0) %>%
   hc_xAxis(title = list(text = NULL)) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1036,6 +1047,7 @@ fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
   ) %>%
   hc_yAxis(title = list(text = ""), min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = list(text = NULL)) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1081,6 +1093,7 @@ fig <- hchart(
   ) %>%
   hc_yAxis(title = list(text = ""), endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1128,6 +1141,7 @@ fig <- hchart(
     ),
     href = "https://fred.stlouisfed.org/series/ILCHAM9URN"
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1206,6 +1220,7 @@ fig <- hchart(
   hc_tooltip(
     shared = TRUE
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1253,6 +1268,7 @@ fig <- hchart(
   ) %>%
   hc_yAxis(title = "", endOnTick = FALSE, startOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1410,6 +1426,7 @@ fig <- hchart(
     ),
     href = "https://fred.stlouisfed.org/series/ILUR"
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1479,6 +1496,7 @@ fig <- hchart(
   hc_tooltip(
     shared = TRUE
   ) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -1565,6 +1583,7 @@ if (code == 200) {
         )
       ) %>%
       hc_xAxis(title = "") %>%
+      hc_legend(enabled = FALSE) %>%
       hc_add_theme(
         hc_theme("bloom")
       ) %>%
@@ -1615,6 +1634,7 @@ fig <- hchart(
   ) %>%
   hc_yAxis(title = "", endOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%

@@ -229,6 +229,7 @@ fig <- highchart() |>
   )) |>
   hc_xAxis(title = "", type = "datetime") %>%
   hc_tooltip(shared = TRUE, split = TRUE) |>
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
@@ -320,6 +321,7 @@ fig <- highchart() |>
   )) |>
   hc_xAxis(title = "", type = "datetime") %>%
   hc_tooltip(shared = TRUE, split = TRUE) |>
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
