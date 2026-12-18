@@ -105,6 +105,7 @@ fig <- highchart() |>
       pointFormat = "{point.year}",
       headerFormat = "{point.latest}"
     ),
+    animation = FALSE,
     type = "scatter"
   ) |>
   hc_add_series(
@@ -121,6 +122,7 @@ fig <- highchart() |>
         enabled = FALSE
       )
     ),
+    animation = FALSE,
     hcaes(x = avg, y = year)
   ) |>
   hc_add_series(
@@ -145,6 +147,7 @@ fig <- highchart() |>
     step = "left",
     zIndex = -5,
     color = "#D3D3D37f",
+    animation = FALSE,
     type = "area"
   ) |>
   hc_xAxis(
