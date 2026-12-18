@@ -31,7 +31,7 @@ Elevation:
 - 147 feet above the minimum level
 - 187 feet below the maximum level
 - down 19 feet from a year ago
-- down 36 feet from ten years ago
+- down 37 feet from ten years ago
 
 ## [Lake Powell](https://en.wikipedia.org/wiki/Lake_Powell)
 
