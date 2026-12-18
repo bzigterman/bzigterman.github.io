@@ -64,6 +64,7 @@ fig <- hchart(
   negativeColor = "#199fa8",
   threshold = 0
 ) |>
+  hc_plotOptions(series = list(animation = FALSE)) |>
   hc_credits(
     enabled = TRUE,
     text = "Source: GISS. Note: Latest year includes average of past 12 months. Anomaly compared to pre-industrial levels.",

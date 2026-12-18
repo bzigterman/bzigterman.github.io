@@ -53,6 +53,7 @@ fig <- hchart(
   color = "#4e79a7",
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 1,
     #heights = c(1,1),
@@ -139,6 +140,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
@@ -240,6 +242,7 @@ fig <- hchart(
   color = "#B45F06",
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),

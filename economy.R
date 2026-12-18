@@ -114,6 +114,7 @@ fig <- hchart(
   name = "Rate",
   tooltip = list(valueSuffix = "%")
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Unemployment Rate") %>%
   hc_yAxis(title = "", min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
@@ -162,6 +163,7 @@ fig <- hchart(
   name = "Rate",
   tooltip = list(valueSuffix = "%")
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Employment-Population Ratio - 25-54 Yrs.") %>%
   hc_yAxis(
     title = "",
@@ -216,6 +218,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
@@ -277,6 +280,7 @@ recent_data <- data %>%
   mutate(short_date = paste(month(date, label = TRUE, abbr = FALSE)))
 
 fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Income") %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Real Disposable Personal Income: Per Capita") %>%
   hc_credits(
     enabled = TRUE,
@@ -331,6 +335,7 @@ fig <- hchart(
   name = "Change",
   tooltip = list(valueSuffix = "%")
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "10-Year Change in Labor Productivity") %>%
   hc_credits(
     enabled = TRUE,
@@ -546,6 +551,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
@@ -724,6 +730,7 @@ fig <- hchart(
   hcaes(x = date, y = value * 1000000),
   name = "Sales"
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Retail Trade and Food Services") %>%
   hc_credits(
     enabled = TRUE,
@@ -775,6 +782,7 @@ fig <- hchart(
   hcaes(x = date, y = value * 1000000),
   name = "Orders"
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Durable Goods Orders") %>%
   hc_credits(
     enabled = TRUE,
@@ -824,6 +832,7 @@ recent_data <- data %>%
   mutate(short_date = paste(month(date, label = TRUE, abbr = FALSE)))
 
 fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Index") %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Consumer Sentiment Index") %>%
   hc_credits(
     enabled = TRUE,
@@ -953,6 +962,7 @@ recent_data <- data %>%
   mutate(short_date = paste(month(date, label = TRUE, abbr = TRUE), day(date)))
 
 fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Average U.S. Gas Price") %>%
   hc_credits(
     enabled = TRUE,
@@ -994,6 +1004,7 @@ recent_data <- data %>%
   mutate(short_date = paste(month(date, label = TRUE, abbr = FALSE)))
 
 fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Average Price for a Gallon of Milk") %>%
   hc_credits(
     enabled = TRUE,
@@ -1036,6 +1047,7 @@ recent_data <- data %>%
   mutate(short_date = paste(month(date, label = TRUE, abbr = FALSE)))
 
 fig <- hchart(data, "line", hcaes(x = date, y = value), name = "Price") %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Average Price for a Dozen Eggs") %>%
   hc_credits(
     enabled = TRUE,
@@ -1082,6 +1094,7 @@ fig <- hchart(
   hcaes(x = date, y = value * 1000),
   name = "Population"
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Population") %>%
   hc_credits(
     enabled = TRUE,
@@ -1130,6 +1143,7 @@ fig <- hchart(
   name = "Rate",
   tooltip = list(valueSuffix = "%")
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Unemployment Rate") %>%
   hc_yAxis(title = "", min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
@@ -1182,6 +1196,7 @@ fig <- hchart(
   color = "#cecece",
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 2,
     crosshair = c(TRUE, FALSE),
@@ -1257,6 +1272,7 @@ fig <- hchart(
   hcaes(x = date, y = value * 1000),
   name = "Population"
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Population") %>%
   hc_credits(
     enabled = TRUE,
@@ -1327,6 +1343,7 @@ fig <- hchart(
   ),
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 4,
     heights = c(1, 1, 1, 1),
@@ -1415,6 +1432,7 @@ fig <- hchart(
   tooltip = list(valueSuffix = "%"),
   name = "Rate"
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Unemployment Rate") %>%
   hc_yAxis(title = "", min = 0, endOnTick = FALSE) %>%
   hc_xAxis(title = "") %>%
@@ -1466,6 +1484,7 @@ fig <- hchart(
   color = "black",
   yAxis = 0
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_yAxis(create_axis(
     naxis = 2,
     heights = c(1, 1),
@@ -1560,6 +1579,7 @@ if (code == 200) {
       threshold = 100,
       name = "Index"
     ) %>%
+      hc_plotOptions(series = list(animation = FALSE)) %>%
       hc_title(text = "Flash Index") %>%
       hc_credits(
         enabled = TRUE,
@@ -1623,6 +1643,7 @@ fig <- hchart(
   hcaes(x = date, y = value * 1000),
   name = "Population"
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_title(text = "Population") %>%
   hc_credits(
     enabled = TRUE,

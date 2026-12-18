@@ -228,6 +228,7 @@ max_snow <- max(om_snow_two_days$two_day_snow)
 
 ## interactive ----
 fig <- highchart() |>
+  hc_plotOptions(series = list(animation = FALSE)) |>
   hc_add_series(
     data = om_snow_two_days,
     type = "bar",
@@ -310,6 +311,7 @@ max_rain <- max(om_rain_two_days$two_day_rain)
 
 ## interactive ----
 fig <- highchart() |>
+  hc_plotOptions(series = list(animation = FALSE)) |>
   hc_add_series(
     data = om_rain_two_days,
     type = "bar",

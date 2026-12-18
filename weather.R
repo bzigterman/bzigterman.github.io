@@ -312,6 +312,7 @@ global$timezoneOffset <- offset
 options(highcharter.global = global)
 
 fig <- highchart() |>
+  hc_plotOptions(series = list(animation = FALSE)) |>
   hc_add_series(
     data = om_hourly, ### temp ----
     type = "line",
@@ -1466,6 +1467,7 @@ champaign_intervals_chances <- intervals_table |>
   )
 
 fig <- highchart() |>
+  hc_plotOptions(series = list(animation = FALSE)) |>
   hc_add_series(
     data = champaign_intervals_chances,
     type = "area",
@@ -1757,6 +1759,7 @@ fig1 <- hchart(
   ),
   type = "line"
 ) %>%
+  hc_plotOptions(series = list(animation = FALSE)) %>%
   hc_add_series(
     his_los,
     enableMouseTracking = FALSE,

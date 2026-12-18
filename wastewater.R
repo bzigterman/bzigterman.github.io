@@ -62,6 +62,7 @@ fig <- hchart(
   ) %>%
   hc_plotOptions(
     series = list(
+      animation = FALSE,
       clip = FALSE # Clips scatter dots at the top border of Axis 0
     )
   ) %>%
