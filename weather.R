@@ -707,36 +707,33 @@ fig <- highchart() |>
     hcaes(x = time * 1000, y = us_aqi),
     yAxis = 7
   ) |>
-  hc_yAxis(create_axis(
-    naxis = 8,
-    gridLineColor = "#D9D9D9",
-    gridLineWidth = 2,
-    heights = c(2, 1, 1, 1, 1, 1, 1, 1),
-    title = list(text = NULL),
-    plotLines = list(
+  # plotLines must not go through create_axis: highcharter 12.6
+  # serializes them as [[...], null, ...] on every axis, and the
+  # nulls crash Highcharts before any series is drawn.
+  hc_yAxis(local({
+    axes <- create_axis(
+      naxis = 8,
+      gridLineColor = "#D9D9D9",
+      gridLineWidth = 2,
+      heights = c(2, 1, 1, 1, 1, 1, 1, 1),
+      title = list(text = NULL),
+      softMax = c(NA, NA, .25, NA, 20, NA, NA, NA),
+      endOnTick = FALSE,
+      startOnTick = FALSE,
+      max = c(NA, 100, NA, 100, NA, 100, NA, NA),
+      min = c(NA, 0, NA, 0, 0, 0, 0, 0)
+    )
+    axes[[1]]$plotLines <- list(
       list(
-        list(
-          label = list(text = "32°"),
-          color = "#527DC7",
-          width = 1,
-          zIndex = 1,
-          value = 32
-        )
-      ),
-      NA,
-      NA,
-      NA,
-      NA,
-      NA,
-      NA,
-      NA
-    ),
-    softMax = c(NA, NA, .25, NA, 20, NA, NA, NA),
-    endOnTick = FALSE,
-    startOnTick = FALSE,
-    max = c(NA, 100, NA, 100, NA, 100, NA, NA),
-    min = c(NA, 0, NA, 0, 0, 0, 0, 0)
-  )) |>
+        label = list(text = "32°"),
+        color = "#527DC7",
+        width = 1,
+        zIndex = 1,
+        value = 32
+      )
+    )
+    axes
+  })) |>
   hc_xAxis(
     type = "datetime",
     gridLineColor = "#D9D9D9",

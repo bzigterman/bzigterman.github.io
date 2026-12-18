@@ -201,32 +201,35 @@ fig <- highchart() |>
     yAxis = 1,
     name = "Volume"
   ) |>
-  hc_yAxis(create_axis(
-    naxis = 2,
-    heights = c(1, 1),
-    title = list(text = NULL),
-    endOnTick = FALSE,
-    startOnTick = FALSE,
-    plotLines = list(
-      list(
-        list(
-          label = list(text = "Min", align = "right", x = -5),
-          color = "#808080",
-          width = 1.5,
-          value = 895,
-          zIndex = 1
-        ),
-        list(
-          label = list(text = "Max", align = "right", x = -5),
-          color = "#808080",
-          width = 1.5,
-          value = 1229,
-          zIndex = 1
-        )
-      ),
-      NA
+  # plotLines must not go through create_axis: highcharter 12.6
+  # serializes them as [[...], null] on every axis, and the null
+  # crashes Highcharts before any series is drawn.
+  hc_yAxis(local({
+    axes <- create_axis(
+      naxis = 2,
+      heights = c(1, 1),
+      title = list(text = NULL),
+      endOnTick = FALSE,
+      startOnTick = FALSE
     )
-  )) |>
+    axes[[1]]$plotLines <- list(
+      list(
+        label = list(text = "Min", align = "right", x = -5),
+        color = "#808080",
+        width = 1.5,
+        value = 895,
+        zIndex = 1
+      ),
+      list(
+        label = list(text = "Max", align = "right", x = -5),
+        color = "#808080",
+        width = 1.5,
+        value = 1229,
+        zIndex = 1
+      )
+    )
+    axes
+  })) |>
   hc_xAxis(title = "", type = "datetime") %>%
   hc_tooltip(shared = TRUE, split = TRUE) |>
   hc_legend(enabled = FALSE) %>%
@@ -293,32 +296,34 @@ fig <- highchart() |>
     yAxis = 1,
     name = "Volume"
   ) |>
-  hc_yAxis(create_axis(
-    naxis = 2,
-    heights = c(1, 1),
-    title = list(text = NULL),
-    endOnTick = FALSE,
-    #startOnTick = FALSE,
-    plotLines = list(
-      list(
-        list(
-          label = list(text = "Min", align = "right", x = -5),
-          color = "#808080",
-          width = 1.5,
-          value = 3370,
-          zIndex = 1
-        ),
-        list(
-          label = list(text = "Max", align = "right", x = -5),
-          color = "#808080",
-          width = 1.5,
-          value = 3708.34,
-          zIndex = 1
-        )
-      ),
-      NA
+  # plotLines must not go through create_axis: highcharter 12.6
+  # serializes them as [[...], null] on every axis, and the null
+  # crashes Highcharts before any series is drawn.
+  hc_yAxis(local({
+    axes <- create_axis(
+      naxis = 2,
+      heights = c(1, 1),
+      title = list(text = NULL),
+      endOnTick = FALSE
     )
-  )) |>
+    axes[[1]]$plotLines <- list(
+      list(
+        label = list(text = "Min", align = "right", x = -5),
+        color = "#808080",
+        width = 1.5,
+        value = 3370,
+        zIndex = 1
+      ),
+      list(
+        label = list(text = "Max", align = "right", x = -5),
+        color = "#808080",
+        width = 1.5,
+        value = 3708.34,
+        zIndex = 1
+      )
+    )
+    axes
+  })) |>
   hc_xAxis(title = "", type = "datetime") %>%
   hc_tooltip(shared = TRUE, split = TRUE) |>
   hc_legend(enabled = FALSE) %>%
