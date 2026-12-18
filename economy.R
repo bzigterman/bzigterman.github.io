@@ -1361,6 +1361,7 @@ fig <- hchart(
   ) %>%
   hc_xAxis(title = list(text = NULL)) %>%
   #hc_tooltip(shared = TRUE) %>%
+  hc_legend(enabled = FALSE) %>%
   hc_add_theme(
     hc_theme("bloom")
   ) %>%
