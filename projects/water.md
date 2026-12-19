@@ -30,7 +30,7 @@ Elevation:
 - 1,042 feet
 - 147 feet above the minimum level
 - 187 feet below the maximum level
-- down 19 feet from a year ago
+- down 20 feet from a year ago
 - down 37 feet from ten years ago
 
 ## [Lake Powell](https://en.wikipedia.org/wiki/Lake_Powell)
@@ -42,9 +42,9 @@ Elevation:
 <pre><code style="font-family: monospace; font-size: 0.75em;">     +------------+----------------+---------------+----------------+----------+
      |                 **                                                      |
 3650 +           *  *  ***                                                     +
-     |       ** *** **** ***               ***                                 |
+     |       ** *** **** ***               **                                  |
      |       **** *** **   **        *  *  * **   **                           |
-     |  **** * **     **    ***  ****** ****  **  *****                        |
+     |  **** * **     **    ***  ****** ** *  **  *****                        |
 3600 +   *****               *** * ** *** **   ** * ***                        +
      |      *                  ***              ***   **       *  ***          |
      |                          **              **     **      **** *          |
@@ -59,7 +59,7 @@ Elevation:
 - 3,542 feet
 - 172 feet above the minimum level
 - 166 feet below the maximum level
-- unchanged feet from a year ago
+- up 1 feet from a year ago
 - down 61 feet from ten years ago
 
 <p class="updated_time">Source: <a href="https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html#t0">U.S. Bureau of Reclamation</a>.</p> 
