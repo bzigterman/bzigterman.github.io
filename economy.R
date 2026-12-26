@@ -642,6 +642,9 @@ fig <- hchart(
           return tooltip.defaultFormatter.call(this, tooltip);
         }
         var text = tooltip.defaultFormatter.call(this, tooltip);
+        // Shared tooltips get an array back; appending to it directly
+        // would coerce it to a string with commas between the lines.
+        if (Array.isArray(text)) text = text.join('');
         var chart = this.points[0].series.chart;
         var x = this.x;
         chart.series.forEach(function(series) {
