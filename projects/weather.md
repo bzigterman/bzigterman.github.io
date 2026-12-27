@@ -8,42 +8,42 @@ webappicon: /weather.png
 
 ## Champaign–Urbana Forecast
 
-<p class="updated_time"> Latest data: 07:40 AM CT, December 27</p>
+<p class="updated_time"> Latest data: 01:54 PM CT, December 27</p>
 
 <picture>
-  <source srcset="{{ site.baseurl }}/plots/weather_2026-12-27_1340.png"
+  <source srcset="{{ site.baseurl }}/plots/weather_2026-12-27_1954.png"
           media="(min-width: 750px)">
-  <img src="{{ site.baseurl }}/plots/weather_2026-12-27_1340_mobile.png" alt="" />
+  <img src="{{ site.baseurl }}/plots/weather_2026-12-27_1954_mobile.png" alt="" />
 </picture>
 
-Today's high is 46°, which is 0° *colder* than yesterday. Tomorrow is expected to be 3° *colder* than today.
+Today's high is 46°, which is 0° **warmer** than yesterday. Tomorrow is expected to be 4° *colder* than today.
 
 Currently:
 
-- 36°
-- Overcast
-- 81% humidity
-- 6 mph wind
-- 88% cloud cover
-- 45 AQI 🟩
+- 46°
+- Partly Cloudy
+- 72% humidity
+- 11 mph wind
+- 53% cloud cover
+- 51 AQI 🟨
 
 <h3>Outlook</h3>
-<pre><code style="font-family: monospace; font-size: 0.75em;"><b>Sun:  0.00"    31 --------------- 46</b>
-Mon:  0.00"    31 ------------ 43
-Tue:  0.00"     32 ----------- 43
-Wed:  0.00"    31 ------------- 44
-Thu:  0.00"           38 ------------ 50
-Fri:  0.00"                43 --------- 52
-<b>Sat:  0.00"            39 --------- 48</b>
-<b>Sun:  0.00"        35 --------- 44</b>
-Mon:  0.00"         36 --------- 45
-Tue:  0.39"           38 ---- 42
-Wed:  0.01"             40 ------ 46
-Thu:  0.13"                 44 -------- 52
-Fri:  0.09"               42 -------- 50
-<b>Sat:  0.00"             40 ----- 45</b>
-<b>Sun:  0.37"        35 ----- 40</b>
-Mon:  0.00"         36 ------- 43</code></pre>
+<pre><code style="font-family: monospace; font-size: 0.75em;"><b>Sun:  0.00"    31 ------------ 46</b>
+Mon:  0.00"    30 --------- 43
+Tue:  0.00"    31 --------- 42
+Wed:  0.00"    31 --------- 43
+Thu:  0.00"        36 ---------- 49
+Fri:  0.00"          39 ------------ 54
+<b>Sat:  0.00"                46 - 48</b>
+<b>Sun:  0.00"            41 ------- 50</b>
+Mon:  0.01"           40 ---------- 53
+Tue:  0.18"              44 --- 48
+Wed:  0.05"                 48 ----- 55
+Thu:  0.34"                47 --------- 59
+Fri:  0.00"          38 ------ 47
+<b>Sat:  0.00"       34 ------- 44</b>
+<b>Sun:  0.00"    31 ------ 39</b>
+Mon:  0.00"    30 ---- 36</code></pre>
 
 The current weather is posted regularly on Mastodon <a rel="me" href="https://mastodon.social/@ChampaignWeather">@ChampaignWeather@mastodon.social</a>
 
@@ -68,11 +68,6 @@ The chart above is my attempt at recreating the classic [*New York Times* weathe
 
 ## [Soil »]({{ site.baseurl }}/projects/weather/soil)
 
-## Severe Thunderstorm Outlook
-
-![](https://www.spc.noaa.gov/products/activity_loop.gif)
-
-<p class="updated_time">Source: <a href="https://www.spc.noaa.gov">NOAA/NWS Storm Prediction Center</a>.</p> 
 
 
 
