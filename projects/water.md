@@ -16,7 +16,7 @@ permalink: /projects/water
      |    **** **       * ****                                                 |
      |       ****  *   **    ****                                              |
 1100 +          ***** **        **                  **                         +
-     |           ** ***          * **     *  **  * *** *                       |
+     |           ** ***          * **     *  ** ** *** *                       |
 1080 +               **          ******* *********** ****                      +
      |                              ** ***    **        *        **            |
      |                                                  ****   ******* **      |
@@ -43,9 +43,9 @@ Elevation:
      |                 **                                                      |
 3650 +           *  *  ***                                                     +
      |       ** *** **** ***               **                                  |
-     |       **** *** **   **        *  *  ****   **                           |
-     |  **** * **     **    ***  ****** ** *  **  *****                        |
-3600 +   *****               *** * ** *****    ** * ***                        +
+     |       **** *** **   **       **  *  ***    **                           |
+     |  **** * **     **    ***  *********** ***  *****                        |
+3600 +   * ***               *** * ** ** **    ** * ***                        +
      |      *                  ***              ***   **       *  **           |
      |                          **              **     **      ******          |
      |                                                  **     * ** ***        |
@@ -58,9 +58,9 @@ Elevation:
 Elevation:
 - 3,542 feet
 - 172 feet above the minimum level
-- 166 feet below the maximum level
+- 167 feet below the maximum level
 - up 1 feet from a year ago
-- down 60 feet from ten years ago
+- down 59 feet from ten years ago
 
 <p class="updated_time">Source: <a href="https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html#t0">U.S. Bureau of Reclamation</a>.</p> 
 
