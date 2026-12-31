@@ -12,7 +12,7 @@ permalink: /projects/water
 <p>Lake Powell Elevation</p>
 <pre><code style="font-family: monospace; font-size: 0.75em;">     +------------+----------------+---------------+----------------+----------+
      |  **               **                                                    |
-1120 +   **             *** **                                                 +
+1120 +   *              *** **                                                 +
      |    **** **       * ****                                                 |
      |       ****  *   **    ****                                              |
 1100 +          ***** **        **                  **                         +
@@ -27,9 +27,9 @@ permalink: /projects/water
                 2010             2015            2020             2025          </code></pre>
 </noscript>
 Elevation:
-- 1,042 feet
-- 147 feet above the minimum level
-- 187 feet below the maximum level
+- 1,043 feet
+- 148 feet above the minimum level
+- 186 feet below the maximum level
 - down 20 feet from a year ago
 - down 38 feet from ten years ago
 
