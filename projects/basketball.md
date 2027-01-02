@@ -5,7 +5,7 @@ permalink: /projects/basketball
 imageurl: https://bzigterman.com/plots/nba_standings.png
 ---
 
-<p class="updated_time"> Latest data: 11:06 PM CT, January 01</p>
+<p class="updated_time"> Latest data: 01:42 AM CT, January 02</p>
 <div class = "standings">
 <iframe src="/interactive/western_standings.html" width="100%" height="400"> 
 </iframe>
